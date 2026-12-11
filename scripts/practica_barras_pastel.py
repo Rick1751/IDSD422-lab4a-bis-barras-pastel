@@ -1,5 +1,5 @@
 # practica_barras_pastel.py — Práctica guiada 4a-bis (Python)
-# Completa los pasos marcados con TODO. Ejecuta desde la raíz del repositorio:
+# Pasos del análisis. Ejecuta desde la raíz del repositorio:
 #   python scripts/practica_barras_pastel.py
 #
 # Requiere: pandas, matplotlib.
@@ -23,6 +23,7 @@ import pandas as pd
 from matplotlib.ticker import FuncFormatter
 
 AZUL, ORO = "#205080", "#8a6d1f"
+COLOR_REGION = {"Sierra": AZUL, "Costa": ORO}
 PALETA = ["#205080", "#3a6ea5", "#5b8fc9", "#c2a24a", "#8a6d1f"]
 SALIDA = Path("figuras")
 SALIDA.mkdir(exist_ok=True)
@@ -42,12 +43,12 @@ def miles(x, _pos=None):
 
 def main():
     # ------------------------------------------------------------------
-    # TODO 1: carga data/ventas_diarias.csv en `ventas`
+    # Paso 1: carga data/ventas_diarias.csv en `ventas`
     # ------------------------------------------------------------------
     ventas = pd.read_csv("data/ventas_diarias.csv")
 
     # ------------------------------------------------------------------
-    # TODO 2: tablas de frecuencia (absoluta y relativa) por región y sucursal
+    # Paso 2: tablas de frecuencia (absoluta y relativa) por región y sucursal
     #         Verifica que las absolutas suman 280 y las relativas 1.0.
     # ------------------------------------------------------------------
     freq_region = pd.DataFrame(
@@ -70,12 +71,16 @@ def main():
     assert round(freq_sucursal["relativa"].sum(), 10) == 1.0
 
     # ------------------------------------------------------------------
-    # TODO 3: barras de días por región
+    # Paso 3: barras de días por región
     #         Verticales, ordenadas de mayor a menor, escala desde cero.
     # ------------------------------------------------------------------
     dias_region = freq_region["dias"].sort_values(ascending=False)
     fig, ax = plt.subplots(figsize=(7, 4))
-    ax.bar(dias_region.index, dias_region.values, color=[AZUL, ORO])
+    ax.bar(
+        dias_region.index,
+        dias_region.values,
+        color=[COLOR_REGION[r] for r in dias_region.index],
+    )
     ax.set_title("Días registrados por región (8 semanas)")
     ax.set_xlabel("Región")
     ax.set_ylabel("Días registrados")
@@ -85,7 +90,7 @@ def main():
     guardar(fig, "barras_dias_region")
 
     # ------------------------------------------------------------------
-    # TODO 4: barras de días por sucursal
+    # Paso 4: barras de días por sucursal
     #         Horizontales para etiquetas largas, escala desde cero.
     # ------------------------------------------------------------------
     dias_sucursal = freq_sucursal["dias"].sort_values(ascending=True)
@@ -100,7 +105,7 @@ def main():
     guardar(fig, "barras_dias_sucursal")
 
     # ------------------------------------------------------------------
-    # TODO 5: volumen por región y por sucursal + venta media por día
+    # Paso 5: volumen por región y por sucursal + venta media por día
     # ------------------------------------------------------------------
     volumen_region = ventas.groupby("region")["ventas"].sum()
     volumen_sucursal = ventas.groupby("sucursal")["ventas"].sum()
@@ -116,17 +121,26 @@ def main():
     resumen_region["venta_media_dia"] = resumen_region["ventas"] / resumen_region["dias"]
 
     # ------------------------------------------------------------------
-    # TODO 6: barras de volumen
+    # Paso 6: barras de volumen
     #         Región: verticales. Sucursal: horizontales y ordenadas.
     # ------------------------------------------------------------------
+    volumen_region_ord = volumen_region.sort_values(ascending=False)
     fig, ax = plt.subplots(figsize=(7, 4))
-    ax.bar(volumen_region.index, volumen_region.values, color=[AZUL, ORO])
+    ax.bar(
+        volumen_region_ord.index,
+        volumen_region_ord.values,
+        color=[COLOR_REGION[r] for r in volumen_region_ord.index],
+    )
     ax.set_title("Ventas totales por región (8 semanas)")
     ax.set_xlabel("Región")
     ax.set_ylabel("Ventas (USD)")
-    ax.set_ylim(0, volumen_region.max() * 1.15)  # escala desde cero
+    ax.set_ylim(0, volumen_region_ord.max() * 1.15)  # escala desde cero
     ax.yaxis.set_major_formatter(FuncFormatter(miles))
-    ax.bar_label(ax.containers[0], labels=[f"{v:,.0f}" for v in volumen_region.values], padding=3)
+    ax.bar_label(
+        ax.containers[0],
+        labels=[f"{v:,.0f}" for v in volumen_region_ord.values],
+        padding=3,
+    )
     ax.spines[["top", "right"]].set_visible(False)
     guardar(fig, "barras_volumen_region")
 
@@ -147,7 +161,7 @@ def main():
     guardar(fig, "barras_volumen_sucursal")
 
     # ------------------------------------------------------------------
-    # TODO 7: pastel de región (2 categorías)
+    # Paso 7: pastel de región (2 categorías)
     #         Pastel solo cuando hay pocas categorías y el mensaje es la
     #         proporción. Comparar magnitudes exactas sigue siendo tarea
     #         de las barras.
@@ -167,7 +181,7 @@ def main():
     guardar(fig, "pastel_dias_region")
 
     # ------------------------------------------------------------------
-    # TODO 8: pastel de sucursal (5 categorías) — participación por volumen
+    # Paso 8: pastel de sucursal (5 categorías) — participación por volumen
     #         Con 5 porciones el ojo no distingue diferencias pequeñas:
     #         sirve como ilustración, no como herramienta de comparación.
     # ------------------------------------------------------------------
@@ -188,7 +202,7 @@ def main():
     guardar(fig, "pastel_volumen_sucursal")
 
     # ------------------------------------------------------------------
-    # TODO 9: imprime las tablas de referencia y confirma los 6 gráficos
+    # Paso 9: imprime las tablas de referencia y confirma los 6 gráficos
     # ------------------------------------------------------------------
     print("\nFrecuencia absoluta y relativa por región:")
     print(freq_region.assign(relativa=lambda d: d["relativa"].map("{:.3f}".format)))

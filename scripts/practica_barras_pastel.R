@@ -1,5 +1,5 @@
 # practica_barras_pastel.R — Práctica guiada 4a-bis (R)
-# Completa los pasos marcados con TODO. Ejecuta desde la raíz del repositorio:
+# Pasos del análisis. Ejecuta desde la raíz del repositorio:
 #   Rscript scripts/practica_barras_pastel.R
 #
 # Requiere: ggplot2, dplyr, scales.
@@ -34,12 +34,12 @@ guardar <- function(p, nombre, width = 7, height = 4) {
 
 
 # ---------------------------------------------------------------------------
-# TODO 1: carga data/ventas_diarias.csv en `ventas`
+# Paso 1: carga data/ventas_diarias.csv en `ventas`
 # ---------------------------------------------------------------------------
 ventas <- read.csv("data/ventas_diarias.csv", stringsAsFactors = FALSE)
 
 # ---------------------------------------------------------------------------
-# TODO 2: tablas de frecuencia (absoluta y relativa) por región y sucursal
+# Paso 2: tablas de frecuencia (absoluta y relativa) por región y sucursal
 #         Verifica que las absolutas suman 280 y las relativas 1.0.
 # ---------------------------------------------------------------------------
 freq_region <- ventas |>
@@ -62,7 +62,7 @@ stopifnot(
 )
 
 # ---------------------------------------------------------------------------
-# TODO 3: barras de días por región
+# Paso 3: barras de días por región
 #         Verticales, ordenadas de mayor a menor, escala desde cero.
 # ---------------------------------------------------------------------------
 p <- ggplot(freq_region, aes(x = reorder(region, -dias), y = dias, fill = region)) +
@@ -79,7 +79,7 @@ p <- ggplot(freq_region, aes(x = reorder(region, -dias), y = dias, fill = region
 guardar(p, "barras_dias_region")
 
 # ---------------------------------------------------------------------------
-# TODO 4: barras de días por sucursal
+# Paso 4: barras de días por sucursal
 #         Horizontales para etiquetas largas, escala desde cero.
 # ---------------------------------------------------------------------------
 p <- ggplot(freq_sucursal, aes(x = dias, y = reorder(sucursal, dias))) +
@@ -95,7 +95,7 @@ p <- ggplot(freq_sucursal, aes(x = dias, y = reorder(sucursal, dias))) +
 guardar(p, "barras_dias_sucursal")
 
 # ---------------------------------------------------------------------------
-# TODO 5: volumen por región y por sucursal + venta media por día
+# Paso 5: volumen por región y por sucursal + venta media por día
 # ---------------------------------------------------------------------------
 vol_region <- ventas |>
   group_by(region) |>
@@ -114,7 +114,7 @@ vol_sucursal <- ventas |>
   mutate(venta_media_dia = ventas / dias)
 
 # ---------------------------------------------------------------------------
-# TODO 6: barras de volumen
+# Paso 6: barras de volumen
 #         Región: verticales. Sucursal: horizontales y ordenadas.
 # ---------------------------------------------------------------------------
 p <- ggplot(vol_region, aes(x = reorder(region, -ventas), y = ventas, fill = region)) +
@@ -151,7 +151,7 @@ p <- ggplot(vol_sucursal, aes(x = ventas, y = reorder(sucursal, ventas))) +
 guardar(p, "barras_volumen_sucursal")
 
 # ---------------------------------------------------------------------------
-# TODO 7: pastel de región (2 categorías)
+# Paso 7: pastel de región (2 categorías)
 #         Pastel solo cuando hay pocas categorías y el mensaje es la
 #         proporción; para comparar magnitudes exactas se usan las barras.
 # ---------------------------------------------------------------------------
@@ -169,7 +169,7 @@ p <- ggplot(freq_region, aes(x = "", y = dias, fill = region)) +
 guardar(p, "pastel_dias_region", width = 6, height = 5)
 
 # ---------------------------------------------------------------------------
-# TODO 8: pastel de sucursal (5 categorías) — participación por volumen
+# Paso 8: pastel de sucursal (5 categorías) — participación por volumen
 #         Con 5 porciones el ojo no distingue diferencias pequeñas:
 #         sirve como ilustración, no como herramienta de comparación.
 # ---------------------------------------------------------------------------
@@ -194,7 +194,7 @@ p <- ggplot(vol_pie, aes(x = "", y = ventas, fill = sucursal)) +
 guardar(p, "pastel_volumen_sucursal")
 
 # ---------------------------------------------------------------------------
-# TODO 9: imprime las tablas de referencia y confirma los 6 gráficos
+# Paso 9: imprime las tablas de referencia y confirma los 6 gráficos
 # ---------------------------------------------------------------------------
 cat("\nFrecuencia absoluta y relativa por región:\n")
 print(as.data.frame(freq_region |> mutate(relativa = round(relativa, 3))))

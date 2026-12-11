@@ -55,7 +55,7 @@ Las cinco sucursales tienen exactamente 56 días (20.0 % cada una): el panel est
 |:---:|:---:|
 | **Figura 3.** Ventas totales por región. | **Figura 4.** Ventas totales por sucursal. |
 
-La Sierra supera a la Costa en volumen total (USD 266,792 vs. USD 247,784; 51.8 % vs. 48.2 %), una diferencia de solo 3.6 puntos porcentuales pese a tener 20 puntos más de días. El gráfico es vertical porque son dos categorías, con eje Y «Ventas (USD)», separador de miles, etiquetas de valor y escala desde cero.
+La Sierra supera a la Costa en volumen total (USD 266,792 vs. USD 247,784; 51.8 % vs. 48.2 %), una diferencia de solo 3.6 puntos porcentuales pese a tener 20 puntos más de días. El gráfico es vertical, está ordenado de mayor a menor y usa eje Y «Ventas (USD)», separador de miles, etiquetas de valor y escala desde cero.
 
 Guayaquil Centro lidera con USD 130,917 (25.4 % del total) y Cuenca cierra con USD 72,471 (14.1 %), una brecha de 1.8 veces. Las barras son **horizontales** para que las etiquetas largas se lean sin rotarlas y están **ordenadas por magnitud ascendente**, lo que permite comparar rankings de un vistazo; el eje X va en «Ventas (USD)» con separador de miles y escala desde cero.
 
