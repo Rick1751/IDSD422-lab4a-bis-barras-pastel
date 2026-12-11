@@ -32,9 +32,9 @@ trap 'rm -f "$metadata"' EXIT
 cat > "$metadata" <<'YAML'
 papersize: a4
 margin:
-  x: 2.0cm
-  y: 2.0cm
-fontsize: 11pt
+  x: 2.1cm
+  y: 2.1cm
+fontsize: 10.5pt
 mainfont: "Libertinus Serif"
 linestretch: 1.0
 YAML

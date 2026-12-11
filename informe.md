@@ -2,6 +2,8 @@
 
 **Para:** Gerencia de RetailAndina S.A. · **De:** Equipo de Business Intelligence · **Fecha:** 10/12/2026
 
+**Repositorio:** https://github.com/Rick1751/IDSD422-lab4a-bis-barras-pastel
+
 ## Resumen ejecutivo
 
 Comparamos los 280 registros diarios de las 5 sucursales (8 semanas, 28/09/2026–22/11/2026) contando **días** y sumando **dólares**. La Sierra concentra el 60.0 % de los días (168 de 280) porque tiene 3 sucursales frente a 2 de la Costa, pero solo el 51.8 % del volumen; la Costa vende más por día (USD 2,212 vs. USD 1,588). El reporte permite separar cobertura (días) de productividad (venta media por día) y decidir dónde actuar: reforzar la operación de la Costa y revisar el desempeño de Cuenca.
