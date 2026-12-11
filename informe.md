@@ -31,11 +31,11 @@ Las absolutas suman 280 y las relativas 1.000, como se verifica en el script con
 
 ## 2. Barras de días
 
-![Días registrados por región](figuras/barras_dias_region.png)
+| ![Días registrados por región](figuras/barras_dias_region.png) | ![Días registrados por sucursal](figuras/barras_dias_sucursal.png) |
+|:---:|:---:|
+| **Figura 1.** Días registrados por región. | **Figura 2.** Días registrados por sucursal. |
 
 La Sierra duplica en días a la Costa (168 vs. 112; 60.0 % vs. 40.0 %). El gráfico usa título que declara la variable y el periodo, eje Y rotulado «Días registrados» y escala desde cero hasta 200, de modo que la altura es proporcional al conteo; las barras están ordenadas de mayor a menor.
-
-![Días registrados por sucursal](figuras/barras_dias_sucursal.png)
 
 Las cinco sucursales tienen exactamente 56 días (20.0 % cada una): el panel está balanceado y el gráfico no distingue ninguna sucursal. Se usaron barras horizontales porque las etiquetas son largas, con eje X en «Días registrados» y escala desde cero hasta 60; el valor se imprime al final de cada barra.
 
@@ -51,11 +51,11 @@ Las cinco sucursales tienen exactamente 56 días (20.0 % cada una): el panel est
 
 ## 4. Barras de volumen
 
-![Ventas totales por región](figuras/barras_volumen_region.png)
+| ![Ventas totales por región](figuras/barras_volumen_region.png) | ![Ventas totales por sucursal](figuras/barras_volumen_sucursal.png) |
+|:---:|:---:|
+| **Figura 3.** Ventas totales por región. | **Figura 4.** Ventas totales por sucursal. |
 
 La Sierra supera a la Costa en volumen total (USD 266,792 vs. USD 247,784; 51.8 % vs. 48.2 %), una diferencia de solo 3.6 puntos porcentuales pese a tener 20 puntos más de días. El gráfico es vertical porque son dos categorías, con eje Y «Ventas (USD)», separador de miles, etiquetas de valor y escala desde cero.
-
-![Ventas totales por sucursal](figuras/barras_volumen_sucursal.png)
 
 Guayaquil Centro lidera con USD 130,917 (25.4 % del total) y Cuenca cierra con USD 72,471 (14.1 %), una brecha de 1.8 veces. Las barras son **horizontales** para que las etiquetas largas se lean sin rotarlas y están **ordenadas por magnitud ascendente**, lo que permite comparar rankings de un vistazo; el eje X va en «Ventas (USD)» con separador de miles y escala desde cero.
 
@@ -71,11 +71,11 @@ Datos de apoyo por sucursal (mismos 56 días en todas):
 
 ## 5. Pasteles
 
-![Proporción de días por región](figuras/pastel_dias_region.png)
+| ![Proporción de días por región](figuras/pastel_dias_region.png) | ![Participación en ventas por sucursal](figuras/pastel_volumen_sucursal.png) |
+|:---:|:---:|
+| **Figura 5.** Proporción de días por región. | **Figura 6.** Participación en ventas por sucursal. |
 
 **Evaluación:** con solo dos categorías, el pastel comunica bien el mensaje de proporción («6 de cada 10 días son de la Sierra»), pero **no aporta nada frente a las barras**: no permite leer la magnitud absoluta (168 vs. 112) ni comparar con precisión, porque el ojo estima ángulos peor que longitudes. Se justifica únicamente como refuerzo del mensaje 60/40.
-
-![Participación en ventas por sucursal](figuras/pastel_volumen_sucursal.png)
 
 **Diagnóstico:** con cinco porciones no se puede comparar. Guayaquil Centro (25.4 %) y Guayaquil Norte (22.7 %) difieren en apenas 2.7 puntos y sus ángulos son casi idénticos; además hay que recorrer la leyenda para identificar cada porción y los porcentajes se amontonan. El pastel solo debe usarse con 2–4 categorías y cuando el mensaje sea la proporción. **Alternativa:** el gráfico de barras horizontales ordenadas de la sección 4, que muestra el ranking y las brechas con precisión.
 
